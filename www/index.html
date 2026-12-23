@@ -1,0 +1,1979 @@
+<!-- World Sort™ | © 2026 Usman. All Rights Reserved. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="author" content="Usman">
+  <meta name="theme-color" content="#F1F5F9" id="theme-color-meta">
+  <title>World Sort™ — by Usman</title>
+  <style>
+    :root {
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --surface-border: #E2E8F0;
+      --surface-lip: #CBD5E1;
+      --surface-sub: #F8FAFC;
+      --text: #0F172A;
+      --muted: #64748B;
+      --indigo: #4F46E5;
+      --indigo-lip: #3730A3;
+      --indigo-soft: rgba(79, 70, 229, 0.12);
+      --emerald: #10B981;
+      --emerald-lip: #059669;
+      --coral: #EF4444;
+      --coral-lip: #B91C1C;
+      --highlight: rgba(255, 255, 255, 0.85);
+      --shadow-card: 0 8px 18px -6px rgba(15, 23, 42, 0.10), 0 2px 5px -1px rgba(15, 23, 42, 0.06);
+      --shadow-lift: 0 18px 32px -8px rgba(79, 70, 229, 0.28), 0 6px 14px -4px rgba(15, 23, 42, 0.14);
+      --shadow-btn: 0 10px 20px -6px rgba(79, 70, 229, 0.35);
+      --overlay: rgba(15, 23, 42, 0.48);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0B1120;
+      --surface: #1E293B;
+      --surface-border: #334155;
+      --surface-lip: #0F172A;
+      --surface-sub: #162032;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --indigo: #4F46E5;
+      --indigo-lip: #312E81;
+      --indigo-soft: rgba(79, 70, 229, 0.24);
+      --emerald: #10B981;
+      --emerald-lip: #047857;
+      --coral: #EF4444;
+      --coral-lip: #991B1B;
+      --highlight: rgba(255, 255, 255, 0.10);
+      --shadow-card: 0 10px 22px -6px rgba(0, 0, 0, 0.45), 0 2px 6px -1px rgba(0, 0, 0, 0.30);
+      --shadow-lift: 0 20px 36px -6px rgba(0, 0, 0, 0.65), 0 0 0 2px rgba(79, 70, 229, 0.7);
+      --shadow-btn: 0 10px 22px -6px rgba(0, 0, 0, 0.55);
+      --overlay: rgba(2, 6, 23, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-variant-numeric: tabular-nums;
+      overflow-x: hidden;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100dvh;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      width: 100%;
+    }
+
+    .screen.active {
+      display: flex;
+      animation: fadeSlideIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== 3D TACTILE PRIMITIVES ===== */
+    .tactile-btn {
+      appearance: none;
+      border: 1px solid var(--surface-border);
+      border-bottom: 5px solid var(--surface-lip);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: var(--radius-lg);
+      font-family: inherit;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: inset 0 1px 0 var(--highlight), var(--shadow-card);
+      transition: transform 0.09s ease, box-shadow 0.09s ease, background-color 0.16s ease, border-color 0.16s ease;
+      touch-action: manipulation;
+    }
+
+    .tactile-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      border-bottom-width: 2px;
+      margin-bottom: 3px;
+      box-shadow: inset 0 1px 0 var(--highlight), 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .tactile-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .tactile-btn.primary {
+      background: var(--indigo);
+      color: #FFFFFF;
+      border-color: #6366F1;
+      border-bottom-color: var(--indigo-lip);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), var(--shadow-btn);
+    }
+
+    .tactile-btn.emerald {
+      background: var(--emerald);
+      color: #FFFFFF;
+      border-color: #34D399;
+      border-bottom-color: var(--emerald-lip);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), var(--shadow-card);
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .icon-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ===== HOME SCREEN ===== */
+    .home-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .stat-strip {
+      display: flex;
+      gap: 8px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 13px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-bottom: 4px solid var(--surface-lip);
+      box-shadow: inset 0 1px 0 var(--highlight), var(--shadow-card);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-pill .stat-icon {
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .hero {
+      text-align: center;
+      margin: 12px 0 28px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: var(--indigo);
+      border: 1px solid #6366F1;
+      border-bottom: 5px solid var(--indigo-lip);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), var(--shadow-btn);
+      margin-bottom: 14px;
+      color: #FFFFFF;
+    }
+
+    .hero-badge svg {
+      width: 30px;
+      height: 30px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .hero-title {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--text);
+      text-shadow: 0 3px 0 var(--surface-lip);
+    }
+
+    .hero-title sup {
+      font-size: 14px;
+      font-weight: 800;
+      vertical-align: super;
+      color: var(--indigo);
+      text-shadow: none;
+      margin-left: 2px;
+    }
+
+    .mode-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .mode-btn {
+      width: 100%;
+      height: 60px;
+      font-size: 16px;
+      justify-content: space-between;
+      padding: 0 20px;
+    }
+
+    .mode-btn-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mode-btn-tag {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.20);
+      color: #FFFFFF;
+      letter-spacing: 0.04em;
+    }
+
+    .mode-btn:not(.primary) .mode-btn-tag {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+      padding-left: 2px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .cat-pill {
+      height: 50px;
+      padding: 0 12px;
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      gap: 8px;
+      justify-content: flex-start;
+      border-bottom-width: 4px;
+    }
+
+    .cat-pill:active:not(:disabled) {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+      margin-bottom: 2px;
+    }
+
+    .cat-pill.selected {
+      background: var(--indigo);
+      color: #FFFFFF;
+      border-color: #6366F1;
+      border-bottom-color: var(--indigo-lip);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), var(--shadow-btn);
+    }
+
+    .cat-pill .cat-emoji {
+      font-size: 16px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .cat-pill .cat-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .signature-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      opacity: 0.52;
+    }
+
+    /* ===== PLAY SCREEN ===== */
+    .play-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .play-title-wrap {
+      flex: 1;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .play-mode-chip {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--indigo);
+      margin-bottom: 2px;
+    }
+
+    .play-category {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .try-badge {
+      height: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-bottom: 4px solid var(--surface-lip);
+      box-shadow: inset 0 1px 0 var(--highlight), var(--shadow-card);
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      color: var(--indigo);
+      flex-shrink: 0;
+    }
+
+    .axis-marker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 4px 0;
+    }
+
+    .axis-marker .axis-line {
+      flex: 1;
+      height: 1px;
+      background: var(--surface-border);
+    }
+
+    .cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 8px 0;
+      position: relative;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .country-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 70px;
+      padding: 10px 12px 10px 16px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-bottom: 5px solid var(--surface-lip);
+      box-shadow: inset 0 1px 0 var(--highlight), var(--shadow-card);
+      cursor: grab;
+      touch-action: none;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.18s ease,
+                  background-color 0.22s ease,
+                  border-color 0.22s ease;
+    }
+
+    .country-card.selected {
+      transform: translateY(-4px) scale(1.018);
+      border-color: var(--indigo);
+      border-bottom-color: var(--indigo-lip);
+      box-shadow: inset 0 1px 0 var(--highlight), var(--shadow-lift);
+      z-index: 10;
+    }
+
+    .country-card.dragging {
+      transition: none;
+      cursor: grabbing;
+      z-index: 50;
+      border-color: var(--indigo);
+      border-bottom-color: var(--indigo-lip);
+      box-shadow: 0 22px 40px -8px rgba(15, 23, 42, 0.30), 0 0 0 2px var(--indigo);
+    }
+
+    .country-card.locked {
+      background: var(--emerald);
+      color: #FFFFFF;
+      border-color: #34D399;
+      border-bottom-color: var(--emerald-lip);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 8px 18px -6px rgba(16, 185, 129, 0.36);
+      cursor: default;
+      touch-action: auto;
+    }
+
+    .country-card.locked-pop {
+      animation: lockPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes lockPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.035); }
+      100% { transform: scale(1); }
+    }
+
+    .country-card.wrong {
+      border-color: var(--coral);
+      border-bottom-color: var(--coral-lip);
+      animation: shakeX 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-8px); }
+      36% { transform: translateX(8px); }
+      54% { transform: translateX(-6px); }
+      72% { transform: translateX(5px); }
+      88% { transform: translateX(-2px); }
+    }
+
+    .country-card.swapped {
+      animation: swapPulse 0.18s ease;
+    }
+
+    @keyframes swapPulse {
+      0% { transform: scale(0.985); }
+      100% { transform: scale(1); }
+    }
+
+    .card-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .card-flag {
+      font-size: 30px;
+      line-height: 1;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.12));
+    }
+
+    .card-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .card-name {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-stat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .arrow-btn {
+      width: 36px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid var(--surface-border);
+      border-bottom: 3px solid var(--surface-lip);
+      background: var(--surface-sub);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.08s ease, color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .arrow-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      border-bottom-width: 1px;
+      color: var(--indigo);
+    }
+
+    .arrow-btn:disabled {
+      opacity: 0.25;
+      cursor: default;
+    }
+
+    .play-bottom {
+      margin-top: 18px;
+      padding-bottom: 4px;
+    }
+
+    .check-btn {
+      width: 100%;
+      height: 58px;
+      font-size: 17px;
+      letter-spacing: 0.08em;
+    }
+
+    /* ===== MODALS (RESULT & SETTINGS) ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--overlay);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.18s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-bottom: 6px solid var(--surface-lip);
+      border-radius: 22px;
+      padding: 22px 20px 20px;
+      box-shadow: inset 0 1px 0 var(--highlight), 0 24px 48px -12px rgba(15, 23, 42, 0.35);
+      animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height: 90dvh;
+      overflow-y: auto;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* Result Modal Specific */
+    .result-stars {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      font-size: 38px;
+      margin: 2px 0 8px;
+      line-height: 1;
+    }
+
+    .star-item {
+      color: var(--surface-lip);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease;
+    }
+
+    .star-item.earned {
+      color: #F59E0B;
+      filter: drop-shadow(0 3px 0 rgba(180, 83, 9, 0.35));
+      animation: starBounce 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    .star-item:nth-child(2).earned { animation-delay: 0.08s; }
+    .star-item:nth-child(3).earned { animation-delay: 0.16s; }
+
+    @keyframes starBounce {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .result-headline {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+    }
+
+    .result-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .metric-box {
+      background: var(--surface-sub);
+      border: 1px solid var(--surface-border);
+      border-bottom: 3px solid var(--surface-lip);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .metric-val {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .metric-lbl {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .result-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .result-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-sub);
+      border: 1px solid var(--surface-border);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .result-row.hit {
+      border-left: 4px solid var(--emerald);
+    }
+
+    .result-row.miss {
+      border-left: 4px solid var(--coral);
+    }
+
+    .result-row-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .result-row-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .result-row-stat {
+      font-weight: 900;
+      color: var(--indigo);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .result-actions .tactile-btn {
+      height: 52px;
+      font-size: 14px;
+    }
+
+    /* Settings Modal Specific */
+    .setting-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-sub);
+      border: 1px solid var(--surface-border);
+      border-bottom: 4px solid var(--surface-lip);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 54px;
+      height: 32px;
+      border-radius: 999px;
+      background: var(--surface-lip);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch[aria-checked="true"] {
+      background: var(--indigo);
+    }
+
+    .toggle-knob {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.25);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toggle-switch[aria-checked="true"] .toggle-knob {
+      transform: translateX(22px);
+    }
+
+    @media (max-height: 700px) {
+      .app-shell { padding: 14px 18px; }
+      .hero { margin: 4px 0 18px; }
+      .hero-title { font-size: 32px; }
+      .country-card { min-height: 62px; padding: 8px 10px 8px 14px; }
+      .cards-stack { gap: 9px; }
+      .check-btn { height: 52px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ===== SCREEN 1: HOME ===== -->
+    <section id="screen-home" class="screen active" aria-label="Home">
+      <header class="home-top">
+        <div class="stat-strip">
+          <div class="stat-pill" title="Streak">
+            <span class="stat-icon" aria-hidden="true">🔥</span>
+            <span id="home-streak">0</span>
+          </div>
+          <div class="stat-pill" title="Total Stars">
+            <span class="stat-icon" aria-hidden="true">★</span>
+            <span id="home-stars">0</span>
+          </div>
+        </div>
+        <button id="btn-open-settings" class="tactile-btn icon-btn" aria-label="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </header>
+
+      <div class="hero">
+        <div class="hero-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M3.6 9h16.8M3.6 15h16.8"></path>
+            <path d="M12 3a14 14 0 0 0 0 18M12 3a14 14 0 0 1 0 18"></path>
+          </svg>
+        </div>
+        <h1 class="hero-title">World Sort<sup>™</sup></h1>
+      </div>
+
+      <div class="mode-stack">
+        <button id="btn-daily" class="tactile-btn primary mode-btn">
+          <span class="mode-btn-left">
+            <span aria-hidden="true">📅</span>
+            <span>DAILY PUZZLE</span>
+          </span>
+          <span id="daily-tag" class="mode-btn-tag">TODAY</span>
+        </button>
+        <button id="btn-endless" class="tactile-btn mode-btn">
+          <span class="mode-btn-left">
+            <span aria-hidden="true">∞</span>
+            <span>ENDLESS</span>
+          </span>
+          <span class="mode-btn-tag">PLAY</span>
+        </button>
+      </div>
+
+      <div class="section-label">CATEGORY</div>
+      <div id="category-grid" class="category-grid" role="radiogroup" aria-label="Category"></div>
+
+      <footer class="signature-footer">© 2026 Usman™</footer>
+    </section>
+
+    <!-- ===== SCREEN 2: PLAY ===== -->
+    <section id="screen-play" class="screen" aria-label="Play">
+      <header class="play-top">
+        <button id="btn-back" class="tactile-btn icon-btn" aria-label="Back">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"></path>
+          </svg>
+        </button>
+        <div class="play-title-wrap">
+          <div id="play-mode-chip" class="play-mode-chip">ENDLESS</div>
+          <div id="play-category" class="play-category">POPULATION</div>
+        </div>
+        <div id="try-badge" class="try-badge">TRY 1/3</div>
+      </header>
+
+      <div class="axis-marker">
+        <span class="axis-line"></span>
+        <span>LOWEST ▲</span>
+        <span class="axis-line"></span>
+      </div>
+
+      <div id="cards-stack" class="cards-stack" aria-label="Country Cards"></div>
+
+      <div class="axis-marker">
+        <span class="axis-line"></span>
+        <span>HIGHEST ▼</span>
+        <span class="axis-line"></span>
+      </div>
+
+      <div class="play-bottom">
+        <button id="btn-check" class="tactile-btn primary check-btn">CHECK</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== SCREEN 3: RESULT MODAL ===== -->
+  <div id="modal-result" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="result-headline">
+    <div class="modal-card">
+      <div id="result-stars" class="result-stars" aria-label="Stars earned">
+        <span class="star-item">★</span>
+        <span class="star-item">★</span>
+        <span class="star-item">★</span>
+      </div>
+      <h2 id="result-headline" class="result-headline">SORTED!</h2>
+
+      <div class="result-metrics">
+        <div class="metric-box">
+          <div id="result-streak" class="metric-val">0</div>
+          <div class="metric-lbl">STREAK</div>
+        </div>
+        <div class="metric-box">
+          <div id="result-tries" class="metric-val">1/3</div>
+          <div class="metric-lbl">TRIES</div>
+        </div>
+      </div>
+
+      <div id="result-list" class="result-list"></div>
+
+      <div class="result-actions">
+        <button id="btn-share" class="tactile-btn">SHARE</button>
+        <button id="btn-next" class="tactile-btn primary">NEXT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN 4: SETTINGS MODAL ===== -->
+  <div id="modal-settings" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="settings-title" class="modal-title">SETTINGS</h2>
+        <button id="btn-close-settings" class="tactile-btn icon-btn" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="setting-list">
+        <div class="setting-row">
+          <span>DARK MODE</span>
+          <button id="toggle-dark" class="toggle-switch" role="switch" aria-checked="false" aria-label="Dark Mode">
+            <span class="toggle-knob"></span>
+          </button>
+        </div>
+        <div class="setting-row">
+          <span>SOUND</span>
+          <button id="toggle-sound" class="toggle-switch" role="switch" aria-checked="true" aria-label="Sound">
+            <span class="toggle-knob"></span>
+          </button>
+        </div>
+        <div class="setting-row">
+          <span>HAPTICS</span>
+          <button id="toggle-haptics" class="toggle-switch" role="switch" aria-checked="true" aria-label="Haptics">
+            <span class="toggle-knob"></span>
+          </button>
+        </div>
+      </div>
+
+      <footer class="signature-footer">© 2026 Usman™</footer>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       BUILT-IN COUNTRY DATASET (80 VERIFIED COUNTRIES ACROSS ALL CONTINENTS)
+       To expand to your full 206-country dataset later, simply replace this
+       COUNTRIES array with your JSON using the same keys:
+       { name, flag, population, area, peak, gdp, medals, lifeExp }
+       Missing/null values are automatically skipped per category.
+       ========================================================================= */
+    const COUNTRIES = [
+  { name: "Afghanistan", flag: "🇦🇫", population: 43844111, area: 652230, peak: 7492, gdp: 17.78, medals: 2, lifeExp: 66.3 },
+  { name: "Algeria", flag: "🇩🇿", population: 47435312, area: 2381740, peak: 2908, gdp: 287.03, medals: 20, lifeExp: 76.5 },
+  { name: "Argentina", flag: "🇦🇷", population: 45851378, area: 2780400, peak: 6962, gdp: 685.21, medals: 80, lifeExp: 77.5 },
+  { name: "Australia", flag: "🇦🇺", population: 27611026, area: 7741220, peak: 2228, gdp: 1800.0, medals: 619, lifeExp: 83.1 },
+  { name: "Austria", flag: "🇦🇹", population: 9206585, area: 83871, peak: 3798, gdp: 585.55, medals: 367, lifeExp: 82.0 },
+  { name: "Bangladesh", flag: "🇧🇩", population: 175686899, area: 148460, peak: 1060, gdp: 456.32, medals: 0, lifeExp: 74.9 },
+  { name: "Belgium", flag: "🇧🇪", population: 11919402, area: 30528, peak: 694, gdp: 725.47, medals: 177, lifeExp: 82.3 },
+  { name: "Bolivia", flag: "🇧🇴", population: 12581843, area: 1098581, peak: 6542, gdp: 64.77, medals: 0, lifeExp: 68.7 },
+  { name: "Brazil", flag: "🇧🇷", population: 212812405, area: 8515770, peak: 2994, gdp: 2280.0, medals: 171, lifeExp: 76.0 },
+  { name: "Cameroon", flag: "🇨🇲", population: 29879337, area: 475440, peak: 4045, gdp: 59.24, medals: 6, lifeExp: 64.0 },
+  { name: "Canada", flag: "🇨🇦", population: 41651653, area: 9984670, peak: 5959, gdp: 2320.0, medals: 597, lifeExp: 82.1 },
+  { name: "Chile", flag: "🇨🇱", population: 19859921, area: 756102, peak: 6893, gdp: 357.37, medals: 15, lifeExp: 81.4 },
+  { name: "China", flag: "🇨🇳", population: 1406585000, area: 9596960, peak: 8849, gdp: 19500.0, medals: 819, lifeExp: 78.0 },
+  { name: "Colombia", flag: "🇨🇴", population: 53425635, area: 1138910, peak: 5730, gdp: 457.1, medals: 38, lifeExp: 77.9 },
+  { name: "Costa Rica", flag: "🇨🇷", population: 5152950, area: 51100, peak: 3819, gdp: 102.9, medals: 4, lifeExp: 81.0 },
+  { name: "Cuba", flag: "🇨🇺", population: 10937203, area: 110860, peak: 1974, gdp: 107.35, medals: 244, lifeExp: 78.3 },
+  { name: "Czech Republic", flag: "🇨🇿", population: 10912670, area: 78867, peak: 1602, gdp: 391.03, medals: 111, lifeExp: 80.0 },
+  { name: "Denmark", flag: "🇩🇰", population: 6009169, area: 43094, peak: 171, gdp: 470.95, medals: 216, lifeExp: 82.3 },
+  { name: "Egypt", flag: "🇪🇬", population: 118365995, area: 1001450, peak: 2629, gdp: 365.25, medals: 41, lifeExp: 71.8 },
+  { name: "Ethiopia", flag: "🇪🇹", population: 135472051, area: 1104300, peak: 4550, gdp: 126.36, medals: 62, lifeExp: 67.6 },
+  { name: "Fiji", flag: "🇫🇯", population: 933154, area: 18274, peak: 1324, gdp: 6.18, medals: 4, lifeExp: 67.5 },
+  { name: "Finland", flag: "🇫🇮", population: 5644426, area: 338145, peak: 1328, gdp: 318.41, medals: 486, lifeExp: 82.3 },
+  { name: "France", flag: "🇫🇷", population: 68997455, area: 643801, peak: 4810, gdp: 3380.0, medals: 985, lifeExp: 83.0 },
+  { name: "Germany", flag: "🇩🇪", population: 83522129, area: 357022, peak: 2963, gdp: 5120.0, medals: 980, lifeExp: 80.8 },
+  { name: "Ghana", flag: "🇬🇭", population: 35064272, area: 238533, peak: 885, gdp: 114.21, medals: 5, lifeExp: 65.7 },
+  { name: "Great Britain", flag: "🇬🇧", population: 69502000, area: 243610, peak: 1345, gdp: 4010.0, medals: 1025, lifeExp: 81.4 },
+  { name: "Greece", flag: "🇬🇷", population: 10369461, area: 131957, peak: 2917, gdp: 280.64, medals: 129, lifeExp: 81.8 },
+  { name: "Guatemala", flag: "🇬🇹", population: 18687881, area: 108889, peak: 4220, gdp: 123.31, medals: 3, lifeExp: 72.7 },
+  { name: "Hungary", flag: "🇭🇺", population: 9513965, area: 93028, peak: 1014, gdp: 246.49, medals: 540, lifeExp: 76.7 },
+  { name: "Iceland", flag: "🇮🇸", population: 391884, area: 103000, peak: 2110, gdp: 38.47, medals: 4, lifeExp: 82.8 },
+  { name: "India", flag: "🇮🇳", population: 1463865525, area: 3287263, peak: 8586, gdp: 3910.0, medals: 41, lifeExp: 72.2 },
+  { name: "Indonesia", flag: "🇮🇩", population: 285721236, area: 1904569, peak: 4884, gdp: 1450.0, medals: 40, lifeExp: 71.3 },
+  { name: "Iran", flag: "🇮🇷", population: 92417681, area: 1648195, peak: 5625, gdp: 443.23, medals: 88, lifeExp: 77.9 },
+  { name: "Ireland", flag: "🇮🇪", population: 5475422, area: 70273, peak: 1041, gdp: 680.75, medals: 42, lifeExp: 83.0 },
+  { name: "Italy", flag: "🇮🇹", population: 58943146, area: 301340, peak: 4748, gdp: 2560.0, medals: 829, lifeExp: 84.0 },
+  { name: "Jamaica", flag: "🇯🇲", population: 2837077, area: 10991, peak: 2256, gdp: 22.7, medals: 94, lifeExp: 71.6 },
+  { name: "Japan", flag: "🇯🇵", population: 123366734, area: 377915, peak: 3776, gdp: 4440.0, medals: 642, lifeExp: 84.0 },
+  { name: "Kazakhstan", flag: "🇰🇿", population: 20843754, area: 2724900, peak: 7010, gdp: 306.33, medals: 87, lifeExp: 74.5 },
+  { name: "Kenya", flag: "🇰🇪", population: 57532493, area: 580367, peak: 5199, gdp: 135.94, medals: 124, lifeExp: 63.8 },
+  { name: "Madagascar", flag: "🇲🇬", population: 32740678, area: 587041, peak: 2876, gdp: 19.48, medals: 0, lifeExp: 63.8 },
+  { name: "Malaysia", flag: "🇲🇾", population: 35977838, area: 329847, peak: 4095, gdp: 472.73, medals: 15, lifeExp: 76.8 },
+  { name: "Mexico", flag: "🇲🇽", population: 131946900, area: 1964375, peak: 5636, gdp: 1840.0, medals: 77, lifeExp: 75.3 },
+  { name: "Mongolia", flag: "🇲🇳", population: 3572835, area: 1564116, peak: 4374, gdp: 25.37, medals: 31, lifeExp: 72.4 },
+  { name: "Morocco", flag: "🇲🇦", population: 38430770, area: 716550, peak: 4165, gdp: 183.97, medals: 26, lifeExp: 75.5 },
+  { name: "Nepal", flag: "🇳🇵", population: 29618118, area: 147181, peak: 8849, gdp: 45.49, medals: 0, lifeExp: 70.6 },
+  { name: "Netherlands", flag: "🇳🇱", population: 18087118, area: 41543, peak: 862, gdp: 1320.0, medals: 524, lifeExp: 82.0 },
+  { name: "New Zealand", flag: "🇳🇿", population: 5324700, area: 268838, peak: 3724, gdp: 264.06, medals: 166, lifeExp: 82.0 },
+  { name: "Nigeria", flag: "🇳🇬", population: 237527782, area: 923768, peak: 2419, gdp: 290.79, medals: 27, lifeExp: 54.6 },
+  { name: "Norway", flag: "🇳🇴", population: 5610870, area: 323802, peak: 2469, gdp: 530.76, medals: 616, lifeExp: 83.2 },
+  { name: "Pakistan", flag: "🇵🇰", population: 255219554, area: 796095, peak: 8611, gdp: 408.63, medals: 11, lifeExp: 67.8 },
+  { name: "Panama", flag: "🇵🇦", population: 4571189, area: 75420, peak: 3475, gdp: 90.7, medals: 4, lifeExp: 79.8 },
+  { name: "Papua New Guinea", flag: "🇵🇬", population: 10762817, area: 462840, peak: 4509, gdp: 33.11, medals: 0, lifeExp: 66.3 },
+  { name: "Peru", flag: "🇵🇪", population: 34576665, area: 1285216, peak: 6746, gdp: 334.85, medals: 5, lifeExp: 77.9 },
+  { name: "Philippines", flag: "🇵🇭", population: 116786962, area: 300000, peak: 2954, gdp: 487.09, medals: 18, lifeExp: 69.9 },
+  { name: "Poland", flag: "🇵🇱", population: 36415130, area: 312685, peak: 2499, gdp: 1040.0, medals: 335, lifeExp: 78.4 },
+  { name: "Portugal", flag: "🇵🇹", population: 11405627, area: 92090, peak: 2351, gdp: 348.64, medals: 32, lifeExp: 82.4 },
+  { name: "Qatar", flag: "🇶🇦", population: 2873401, area: 11586, peak: 103, gdp: 215.56, medals: 9, lifeExp: 82.5 },
+  { name: "Russia", flag: "🇷🇺", population: 143513328, area: 17098242, peak: 5642, gdp: 2560.0, medals: 539, lifeExp: 73.4 },
+  { name: "Samoa", flag: "🇼🇸", population: 219306, area: 2831, peak: 1857, gdp: 1.29, medals: 1, lifeExp: 71.8 },
+  { name: "Saudi Arabia", flag: "🇸🇦", population: 36973555, area: 2149690, peak: 3000, gdp: 1270.0, medals: 4, lifeExp: 79.0 },
+  { name: "Senegal", flag: "🇸🇳", population: 18931966, area: 196722, peak: 648, gdp: 42.49, medals: 1, lifeExp: 68.9 },
+  { name: "Singapore", flag: "🇸🇬", population: 6111175, area: 719, peak: 166, gdp: 603.87, medals: 6, lifeExp: 83.3 },
+  { name: "South Africa", flag: "🇿🇦", population: 64747319, area: 1219090, peak: 3450, gdp: 449.66, medals: 95, lifeExp: 66.3 },
+  { name: "South Korea", flag: "🇰🇷", population: 51684564, area: 99720, peak: 1950, gdp: 1880.0, medals: 409, lifeExp: 83.6 },
+  { name: "Spain", flag: "🇪🇸", population: 49359198, area: 505370, peak: 3718, gdp: 1910.0, medals: 195, lifeExp: 83.9 },
+  { name: "Sri Lanka", flag: "🇱🇰", population: 21756000, area: 65610, peak: 2524, gdp: 108.83, medals: 2, lifeExp: 77.7 },
+  { name: "Sweden", flag: "🇸🇪", population: 10596620, area: 450295, peak: 2100, gdp: 676.54, medals: 709, lifeExp: 84.1 },
+  { name: "Switzerland", flag: "🇨🇭", population: 9087659, area: 41277, peak: 4634, gdp: 1040.0, medals: 403, lifeExp: 84.4 },
+  { name: "Tanzania", flag: "🇹🇿", population: 70545865, area: 947300, peak: 5895, gdp: 95.9, medals: 2, lifeExp: 67.2 },
+  { name: "Thailand", flag: "🇹🇭", population: 71619863, area: 513120, peak: 2565, gdp: 576.95, medals: 41, lifeExp: 76.6 },
+  { name: "Tunisia", flag: "🇹🇳", population: 12348573, area: 163610, peak: 1544, gdp: 57.28, medals: 18, lifeExp: 76.7 },
+  { name: "Turkey", flag: "🇹🇷", population: 85878556, area: 783562, peak: 5137, gdp: 1600.0, medals: 111, lifeExp: 77.4 },
+  { name: "Uganda", flag: "🇺🇬", population: 51384894, area: 241038, peak: 5110, gdp: 61.99, medals: 13, lifeExp: 68.5 },
+  { name: "Ukraine", flag: "🇺🇦", population: 38980376, area: 603550, peak: 2061, gdp: 214.23, medals: 160, lifeExp: 74.7 },
+  { name: "United Arab Emirates", flag: "🇦🇪", population: 11513149, area: 83600, peak: 1905, gdp: 614.4, medals: 2, lifeExp: 83.1 },
+  { name: "United States", flag: "🇺🇸", population: 341784857, area: 9833517, peak: 6190, gdp: 30770.0, medals: 3137, lifeExp: 78.9 },
+  { name: "Uruguay", flag: "🇺🇾", population: 3384688, area: 176215, peak: 514, gdp: 85.35, medals: 10, lifeExp: 78.3 },
+  { name: "Venezuela", flag: "🇻🇪", population: 28516896, area: 912050, peak: 4978, gdp: 99.66, medals: 19, lifeExp: 72.7 },
+  { name: "Vietnam", flag: "🇻🇳", population: 101598527, area: 331210, peak: 3144, gdp: 514.7, medals: 5, lifeExp: 74.7 },
+  { name: "Zimbabwe", flag: "🇿🇼", population: 16950795, area: 390757, peak: 2592, gdp: 48.76, medals: 8, lifeExp: 63.1 }
+];
+
+    /* =========================================================================
+       CATEGORIES & FORMATTERS
+       ========================================================================= */
+    const CATEGORIES = [
+      {
+        id: 'population',
+        label: 'POPULATION',
+        short: 'Population',
+        emoji: '👥',
+        format: (v) => {
+          if (v >= 1e9) return (v / 1e9).toFixed(2) + 'B';
+          if (v >= 1e6) return (v / 1e6).toFixed(1) + 'M';
+          if (v >= 1e3) return Math.round(v / 1e3).toLocaleString('en-US') + 'K';
+          return v.toLocaleString('en-US');
+        }
+      },
+      {
+        id: 'area',
+        label: 'TOTAL AREA',
+        short: 'Area (km²)',
+        emoji: '🗺️',
+        format: (v) => v.toLocaleString('en-US') + ' km²'
+      },
+      {
+        id: 'peak',
+        label: 'HIGHEST PEAK',
+        short: 'Peak (m)',
+        emoji: '⛰️',
+        format: (v) => v.toLocaleString('en-US') + ' m'
+      },
+      {
+        id: 'gdp',
+        label: 'NOMINAL GDP',
+        short: 'GDP ($B)',
+        emoji: '💵',
+        format: (v) => {
+          if (v >= 1000) return '$' + (v / 1000).toFixed(2) + 'T';
+          return '$' + (v >= 100 ? v.toFixed(1) : v.toFixed(2)) + 'B';
+        }
+      },
+      {
+        id: 'medals',
+        label: 'OLYMPIC MEDALS',
+        short: 'Medals',
+        emoji: '🏅',
+        format: (v) => v.toLocaleString('en-US')
+      },
+      {
+        id: 'lifeExp',
+        label: 'LIFE EXPECTANCY',
+        short: 'Life (yrs)',
+        emoji: '❤️',
+        format: (v) => v.toFixed(1) + ' yrs'
+      }
+    ];
+
+    /* =========================================================================
+       PERSISTENT STORAGE (SAFE LOCALSTORAGE)
+       ========================================================================= */
+    const STORAGE_KEY = 'world_sort_usman_v1';
+
+    function loadStore() {
+      const defaults = {
+        streak: 0,
+        totalStars: 0,
+        daily: null,
+        selectedCategory: 'population',
+        settings: { dark: false, sound: true, haptics: true }
+      };
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaults,
+          ...parsed,
+          settings: { ...defaults.settings, ...(parsed.settings || {}) }
+        };
+      } catch (_) {
+        return defaults;
+      }
+    }
+
+    function saveStore() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      } catch (_) {
+        // Ignore storage quota or private-mode errors
+      }
+    }
+
+    let store = loadStore();
+
+    /* =========================================================================
+       WEB AUDIO API SYNTHESIZER & HAPTICS (100% OFFLINE)
+       ========================================================================= */
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!store.settings.sound) return null;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = 'sine', gainVal = 0.08, delay = 0) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    const SFX = {
+      click() { playTone(520, 0.055, 'triangle', 0.06); },
+      swap() {
+        playTone(360, 0.065, 'sine', 0.07, 0);
+        playTone(540, 0.075, 'sine', 0.07, 0.04);
+      },
+      lock() {
+        playTone(587.33, 0.11, 'triangle', 0.09, 0);
+        playTone(880, 0.16, 'triangle', 0.09, 0.06);
+      },
+      wrong() {
+        playTone(190, 0.11, 'sawtooth', 0.05, 0);
+        playTone(155, 0.14, 'sawtooth', 0.05, 0.08);
+      },
+      win() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          playTone(f, 0.22, 'triangle', 0.09, i * 0.075);
+        });
+      }
+    };
+
+    function haptic(pattern) {
+      if (!store.settings.haptics) return;
+      try {
+        if (navigator && typeof navigator.vibrate === 'function') {
+          navigator.vibrate(pattern);
+        }
+      } catch (_) {}
+    }
+
+    /* =========================================================================
+       DETERMINISTIC DAILY PRNG & PUZZLE GENERATOR
+       ========================================================================= */
+    function getLocalDateKey() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function hashString(str) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function shuffleWithRng(arr, rng) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function generatePuzzle(categoryId, rng) {
+      const valid = COUNTRIES.filter(
+        (c) => typeof c[categoryId] === 'number' && !Number.isNaN(c[categoryId])
+      );
+      const shuffledPool = shuffleWithRng(valid, rng);
+      const picked = [];
+      const seenValues = new Set();
+
+      for (const country of shuffledPool) {
+        const val = country[categoryId];
+        if (!seenValues.has(val)) {
+          seenValues.add(val);
+          picked.push(country);
+          if (picked.length === 5) break;
+        }
+      }
+
+      const sorted = picked.slice().sort((a, b) => a[categoryId] - b[categoryId]);
+      let order = shuffleWithRng(picked, rng);
+
+      let guard = 0;
+      while (order.every((c, idx) => c.name === sorted[idx].name) && guard < 12) {
+        order = shuffleWithRng(picked, rng);
+        guard++;
+      }
+      if (order.every((c, idx) => c.name === sorted[idx].name)) {
+        [order[0], order[1]] = [order[1], order[0]];
+      }
+
+      return { order, sorted };
+    }
+
+    /* =========================================================================
+       GAME STATE
+       ========================================================================= */
+    const state = {
+      mode: 'endless',
+      categoryId: store.selectedCategory || 'population',
+      cards: [],
+      sorted: [],
+      locked: [false, false, false, false, false],
+      selectedIndex: null,
+      triesUsed: 0,
+      maxTries: 3,
+      finished: false,
+      starsEarned: 0,
+      lastShareGrid: ''
+    };
+
+    /* =========================================================================
+       DOM REFERENCES
+       ========================================================================= */
+    const elHome = document.getElementById('screen-home');
+    const elPlay = document.getElementById('screen-play');
+    const elHomeStreak = document.getElementById('home-streak');
+    const elHomeStars = document.getElementById('home-stars');
+    const elDailyTag = document.getElementById('daily-tag');
+    const elCatGrid = document.getElementById('category-grid');
+    const elPlayModeChip = document.getElementById('play-mode-chip');
+    const elPlayCategory = document.getElementById('play-category');
+    const elTryBadge = document.getElementById('try-badge');
+    const elCardsStack = document.getElementById('cards-stack');
+    const elBtnCheck = document.getElementById('btn-check');
+
+    const elModalResult = document.getElementById('modal-result');
+    const elResultStars = document.getElementById('result-stars');
+    const elResultHeadline = document.getElementById('result-headline');
+    const elResultStreak = document.getElementById('result-streak');
+    const elResultTries = document.getElementById('result-tries');
+    const elResultList = document.getElementById('result-list');
+    const elBtnShare = document.getElementById('btn-share');
+    const elBtnNext = document.getElementById('btn-next');
+
+    const elModalSettings = document.getElementById('modal-settings');
+    const elToggleDark = document.getElementById('toggle-dark');
+    const elToggleSound = document.getElementById('toggle-sound');
+    const elToggleHaptics = document.getElementById('toggle-haptics');
+    const elThemeMeta = document.getElementById('theme-color-meta');
+
+    /* =========================================================================
+       THEME & SETTINGS UI
+       ========================================================================= */
+    function applyTheme() {
+      const isDark = !!store.settings.dark;
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      elThemeMeta.setAttribute('content', isDark ? '#0B1120' : '#F1F5F9');
+      elToggleDark.setAttribute('aria-checked', String(isDark));
+      elToggleSound.setAttribute('aria-checked', String(!!store.settings.sound));
+      elToggleHaptics.setAttribute('aria-checked', String(!!store.settings.haptics));
+    }
+
+    function showScreen(name) {
+      elHome.classList.toggle('active', name === 'home');
+      elPlay.classList.toggle('active', name === 'play');
+      if (name === 'home') renderHome();
+    }
+
+    function renderHome() {
+      elHomeStreak.textContent = String(store.streak);
+      elHomeStars.textContent = String(store.totalStars);
+
+      const today = getLocalDateKey();
+      if (store.daily && store.daily.date === today) {
+        const s = store.daily.stars;
+        elDailyTag.textContent = s > 0 ? '★'.repeat(s) : 'DONE';
+      } else {
+        elDailyTag.textContent = 'TODAY';
+      }
+
+      elCatGrid.innerHTML = '';
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tactile-btn cat-pill' + (store.selectedCategory === cat.id ? ' selected' : '');
+        btn.setAttribute('role', 'radio');
+        btn.setAttribute('aria-checked', String(store.selectedCategory === cat.id));
+        btn.innerHTML = `<span class="cat-emoji" aria-hidden="true">${cat.emoji}</span><span class="cat-name">${cat.label}</span>`;
+        btn.addEventListener('click', () => {
+          SFX.click();
+          haptic(10);
+          store.selectedCategory = cat.id;
+          saveStore();
+          renderHome();
+        });
+        elCatGrid.appendChild(btn);
+      });
+    }
+
+    /* =========================================================================
+       START GAME (DAILY OR ENDLESS)
+       ========================================================================= */
+    function getCategoryMeta(id) {
+      return CATEGORIES.find((c) => c.id === id) || CATEGORIES[0];
+    }
+
+    function startDaily() {
+      const today = getLocalDateKey();
+      if (store.daily && store.daily.date === today) {
+        openSavedDailyResult(store.daily);
+        return;
+      }
+      const seed = hashString('WORLD_SORT_DAILY_' + today);
+      const rng = mulberry32(seed);
+      const dailyCat = CATEGORIES[Math.floor(rng() * CATEGORIES.length)];
+      const { order, sorted } = generatePuzzle(dailyCat.id, rng);
+
+      state.mode = 'daily';
+      state.categoryId = dailyCat.id;
+      state.cards = order;
+      state.sorted = sorted;
+      state.locked = [false, false, false, false, false];
+      state.selectedIndex = null;
+      state.triesUsed = 0;
+      state.finished = false;
+      state.starsEarned = 0;
+      state.lastShareGrid = '';
+
+      elPlayModeChip.textContent = 'DAILY PUZZLE';
+      elPlayCategory.textContent = dailyCat.label;
+      updateTryBadge();
+      renderCards();
+      showScreen('play');
+    }
+
+    function startEndless(categoryId) {
+      const cat = getCategoryMeta(categoryId || store.selectedCategory);
+      const { order, sorted } = generatePuzzle(cat.id, Math.random);
+
+      state.mode = 'endless';
+      state.categoryId = cat.id;
+      state.cards = order;
+      state.sorted = sorted;
+      state.locked = [false, false, false, false, false];
+      state.selectedIndex = null;
+      state.triesUsed = 0;
+      state.finished = false;
+      state.starsEarned = 0;
+      state.lastShareGrid = '';
+
+      elPlayModeChip.textContent = 'ENDLESS';
+      elPlayCategory.textContent = cat.label;
+      updateTryBadge();
+      renderCards();
+      showScreen('play');
+    }
+
+    function updateTryBadge() {
+      const current = Math.min(state.triesUsed + 1, state.maxTries);
+      elTryBadge.textContent = `TRY ${current}/${state.maxTries}`;
+      elBtnCheck.disabled = state.finished;
+    }
+
+    /* =========================================================================
+       CARD RENDERING & ALL 3 CONTROLS (TAP-TO-SWAP, ARROWS, TOUCH DRAG)
+       ========================================================================= */
+    function findNearestUnlocked(fromIdx, dir) {
+      let i = fromIdx + dir;
+      while (i >= 0 && i < state.cards.length) {
+        if (!state.locked[i]) return i;
+        i += dir;
+      }
+      return -1;
+    }
+
+    function swapCards(i, j, silent = false) {
+      if (i === j || i < 0 || j < 0 || state.locked[i] || state.locked[j] || state.finished) return;
+      [state.cards[i], state.cards[j]] = [state.cards[j], state.cards[i]];
+      state.selectedIndex = null;
+      if (!silent) {
+        SFX.swap();
+        haptic(14);
+      }
+      renderCards([i, j]);
+    }
+
+    function renderCards(swappedIndices = [], newlyLocked = [], wrongIndices = []) {
+      const cat = getCategoryMeta(state.categoryId);
+      elCardsStack.innerHTML = '';
+
+      state.cards.forEach((country, idx) => {
+        const isLocked = state.locked[idx];
+        const isSelected = state.selectedIndex === idx;
+
+        const card = document.createElement('div');
+        card.className = 'country-card';
+        card.dataset.index = String(idx);
+        if (isLocked) card.classList.add('locked');
+        if (isSelected) card.classList.add('selected');
+        if (swappedIndices.includes(idx)) card.classList.add('swapped');
+        if (newlyLocked.includes(idx)) card.classList.add('locked-pop');
+        if (wrongIndices.includes(idx)) card.classList.add('wrong');
+
+        const left = document.createElement('div');
+        left.className = 'card-left';
+        left.innerHTML = `
+          <span class="card-flag" aria-hidden="true">${country.flag}</span>
+          <div class="card-info">
+            <div class="card-name">${country.name}</div>
+          </div>
+        `;
+        card.appendChild(left);
+
+        if (isLocked) {
+          const statBadge = document.createElement('div');
+          statBadge.className = 'card-stat-badge';
+          statBadge.textContent = cat.format(country[state.categoryId]);
+          card.appendChild(statBadge);
+        } else {
+          const controls = document.createElement('div');
+          controls.className = 'card-controls';
+
+          const upTarget = findNearestUnlocked(idx, -1);
+          const downTarget = findNearestUnlocked(idx, 1);
+
+          const btnUp = document.createElement('button');
+          btnUp.type = 'button';
+          btnUp.className = 'arrow-btn';
+          btnUp.textContent = '▲';
+          btnUp.disabled = upTarget === -1 || state.finished;
+          btnUp.setAttribute('aria-label', 'Move up');
+          btnUp.addEventListener('pointerdown', (e) => e.stopPropagation());
+          btnUp.addEventListener('click', (e) => {
+            e.stopPropagation();
+            swapCards(idx, upTarget);
+          });
+
+          const btnDown = document.createElement('button');
+          btnDown.type = 'button';
+          btnDown.className = 'arrow-btn';
+          btnDown.textContent = '▼';
+          btnDown.disabled = downTarget === -1 || state.finished;
+          btnDown.setAttribute('aria-label', 'Move down');
+          btnDown.addEventListener('pointerdown', (e) => e.stopPropagation());
+          btnDown.addEventListener('click', (e) => {
+            e.stopPropagation();
+            swapCards(idx, downTarget);
+          });
+
+          controls.appendChild(btnUp);
+          controls.appendChild(btnDown);
+          card.appendChild(controls);
+
+          attachPointerDragAndTap(card, idx);
+        }
+
+        elCardsStack.appendChild(card);
+      });
+    }
+
+    function attachPointerDragAndTap(cardEl, idx) {
+      cardEl.addEventListener('pointerdown', (e) => {
+        if (state.finished || state.locked[idx]) return;
+        if (e.target.closest('.arrow-btn')) return;
+
+        const startY = e.clientY;
+        const startX = e.clientX;
+        let dragging = false;
+        let currentIdx = idx;
+
+        try { cardEl.setPointerCapture(e.pointerId); } catch (_) {}
+
+        const onMove = (ev) => {
+          const dy = ev.clientY - startY;
+          const dx = ev.clientX - startX;
+
+          if (!dragging && Math.hypot(dx, dy) > 8) {
+            dragging = true;
+            state.selectedIndex = null;
+            cardEl.classList.remove('selected');
+            cardEl.classList.add('dragging');
+            haptic(8);
+          }
+
+          if (!dragging) return;
+
+          const slotCards = Array.from(elCardsStack.querySelectorAll('.country-card'));
+          const activeEl = slotCards[currentIdx];
+          if (!activeEl) return;
+
+          const rect = activeEl.getBoundingClientRect();
+          const baseCenterY = rect.top + rect.height / 2 - (parseFloat(activeEl.dataset.dragY) || 0);
+          const offsetY = ev.clientY - baseCenterY;
+          activeEl.dataset.dragY = String(offsetY);
+          activeEl.style.transform = `translateY(${offsetY}px) scale(1.025)`;
+
+          const upTarget = findNearestUnlocked(currentIdx, -1);
+          const downTarget = findNearestUnlocked(currentIdx, 1);
+
+          if (upTarget !== -1) {
+            const upRect = slotCards[upTarget].getBoundingClientRect();
+            if (ev.clientY < upRect.top + upRect.height * 0.65) {
+              [state.cards[currentIdx], state.cards[upTarget]] = [state.cards[upTarget], state.cards[currentIdx]];
+              currentIdx = upTarget;
+              SFX.swap();
+              haptic(12);
+              rebuildDuringDrag(currentIdx, ev.clientY);
+              return;
+            }
+          }
+
+          if (downTarget !== -1) {
+            const downRect = slotCards[downTarget].getBoundingClientRect();
+            if (ev.clientY > downRect.top + downRect.height * 0.35) {
+              [state.cards[currentIdx], state.cards[downTarget]] = [state.cards[downTarget], state.cards[currentIdx]];
+              currentIdx = downTarget;
+              SFX.swap();
+              haptic(12);
+              rebuildDuringDrag(currentIdx, ev.clientY);
+            }
+          }
+        };
+
+        const rebuildDuringDrag = (newIdx, pointerY) => {
+          renderCards();
+          const newCards = elCardsStack.querySelectorAll('.country-card');
+          const el = newCards[newIdx];
+          if (el) {
+            el.classList.add('dragging');
+            const rect = el.getBoundingClientRect();
+            const offsetY = pointerY - (rect.top + rect.height / 2);
+            el.dataset.dragY = String(offsetY);
+            el.style.transform = `translateY(${offsetY}px) scale(1.025)`;
+          }
+        };
+
+        const cleanup = () => {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          window.removeEventListener('pointercancel', onUp);
+        };
+
+        const onUp = () => {
+          cleanup();
+          if (dragging) {
+            renderCards([currentIdx]);
+          } else {
+            handleCardTap(idx);
+          }
+        };
+
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onUp);
+      });
+    }
+
+    function handleCardTap(idx) {
+      if (state.finished || state.locked[idx]) return;
+      if (state.selectedIndex === null) {
+        state.selectedIndex = idx;
+        SFX.click();
+        haptic(10);
+        renderCards();
+      } else if (state.selectedIndex === idx) {
+        state.selectedIndex = null;
+        SFX.click();
+        renderCards();
+      } else {
+        swapCards(state.selectedIndex, idx);
+      }
+    }
+
+    /* =========================================================================
+       EVALUATION & 3-ATTEMPT RULE
+       ========================================================================= */
+    function evaluateOrder() {
+      if (state.finished) return;
+      state.selectedIndex = null;
+      state.triesUsed += 1;
+
+      const newlyLocked = [];
+      const wrongIndices = [];
+
+      state.cards.forEach((country, idx) => {
+        if (state.locked[idx]) return;
+        if (country.name === state.sorted[idx].name) {
+          state.locked[idx] = true;
+          newlyLocked.push(idx);
+        } else {
+          wrongIndices.push(idx);
+        }
+      });
+
+      const allLocked = state.locked.every(Boolean);
+
+      if (allLocked) {
+        state.finished = true;
+        state.starsEarned = Math.max(1, 4 - state.triesUsed);
+        state.lastShareGrid = '🟩🟩🟩🟩🟩';
+        SFX.win();
+        haptic([20, 40, 35]);
+
+        store.streak += 1;
+        store.totalStars += state.starsEarned;
+        if (state.mode === 'daily') {
+          store.daily = {
+            date: getLocalDateKey(),
+            categoryId: state.categoryId,
+            stars: state.starsEarned,
+            triesUsed: state.triesUsed,
+            grid: state.lastShareGrid,
+            sorted: state.sorted,
+            hits: [true, true, true, true, true]
+          };
+        }
+        saveStore();
+
+        renderCards([], newlyLocked, []);
+        updateTryBadge();
+        setTimeout(() => openResultModal(true), 460);
+        return;
+      }
+
+      if (state.triesUsed >= state.maxTries) {
+        state.finished = true;
+        state.starsEarned = 0;
+        const hits = state.locked.slice();
+        state.lastShareGrid = hits.map((h) => (h ? '🟩' : '🟥')).join('');
+        SFX.wrong();
+        haptic([35, 30, 35]);
+
+        store.streak = 0;
+        if (state.mode === 'daily') {
+          store.daily = {
+            date: getLocalDateKey(),
+            categoryId: state.categoryId,
+            stars: 0,
+            triesUsed: state.triesUsed,
+            grid: state.lastShareGrid,
+            sorted: state.sorted,
+            hits
+          };
+        }
+        saveStore();
+
+        renderCards([], newlyLocked, wrongIndices);
+        updateTryBadge();
+        setTimeout(() => openResultModal(false, hits), 520);
+        return;
+      }
+
+      if (newlyLocked.length > 0) {
+        SFX.lock();
+        haptic([14, 25, 14]);
+      } else {
+        SFX.wrong();
+        haptic(30);
+      }
+
+      renderCards([], newlyLocked, wrongIndices);
+      updateTryBadge();
+    }
+
+    /* =========================================================================
+       RESULT MODAL & CLIPBOARD SHARE
+       ========================================================================= */
+    function openResultModal(won, hits = [true, true, true, true, true]) {
+      const cat = getCategoryMeta(state.categoryId);
+      const starEls = elResultStars.querySelectorAll('.star-item');
+      starEls.forEach((el, i) => {
+        el.classList.toggle('earned', i < state.starsEarned);
+      });
+
+      elResultHeadline.textContent = won
+        ? (state.starsEarned === 3 ? 'PERFECT!' : 'SORTED!')
+        : 'OUT OF TRIES';
+      elResultStreak.textContent = String(store.streak);
+      elResultTries.textContent = `${state.triesUsed}/${state.maxTries}`;
+
+      elResultList.innerHTML = '';
+      state.sorted.forEach((country, idx) => {
+        const row = document.createElement('div');
+        row.className = 'result-row ' + (hits[idx] ? 'hit' : 'miss');
+        row.innerHTML = `
+          <div class="result-row-left">
+            <span aria-hidden="true">${country.flag}</span>
+            <span class="result-row-name">${country.name}</span>
+          </div>
+          <span class="result-row-stat">${cat.format(country[state.categoryId])}</span>
+        `;
+        elResultList.appendChild(row);
+      });
+
+      elBtnShare.textContent = 'SHARE';
+      elBtnShare.classList.remove('emerald');
+      elBtnNext.textContent = state.mode === 'daily' ? 'ENDLESS' : 'NEXT';
+      elModalResult.classList.add('open');
+    }
+
+    function openSavedDailyResult(dailyData) {
+      state.mode = 'daily';
+      state.categoryId = dailyData.categoryId;
+      state.sorted = dailyData.sorted;
+      state.triesUsed = dailyData.triesUsed;
+      state.starsEarned = dailyData.stars;
+      state.lastShareGrid = dailyData.grid;
+      openResultModal(dailyData.stars > 0, dailyData.hits || [true, true, true, true, true]);
+    }
+
+    function shareResult() {
+      const text = `World Sort™ by Usman | ${state.lastShareGrid} ${state.starsEarned}/3`;
+      const markCopied = () => {
+        SFX.lock();
+        haptic(14);
+        elBtnShare.textContent = 'COPIED ✓';
+        elBtnShare.classList.add('emerald');
+        setTimeout(() => {
+          elBtnShare.textContent = 'SHARE';
+          elBtnShare.classList.remove('emerald');
+        }, 1800);
+      };
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(markCopied).catch(() => fallbackCopy(text, markCopied));
+      } else {
+        fallbackCopy(text, markCopied);
+      }
+    }
+
+    function fallbackCopy(text, onDone) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        onDone();
+      } catch (_) {}
+    }
+
+    /* =========================================================================
+       EVENT LISTENERS
+       ========================================================================= */
+    document.getElementById('btn-daily').addEventListener('click', () => {
+      SFX.click();
+      haptic(12);
+      startDaily();
+    });
+
+    document.getElementById('btn-endless').addEventListener('click', () => {
+      SFX.click();
+      haptic(12);
+      startEndless(store.selectedCategory);
+    });
+
+    document.getElementById('btn-back').addEventListener('click', () => {
+      SFX.click();
+      haptic(10);
+      showScreen('home');
+    });
+
+    elBtnCheck.addEventListener('click', () => {
+      haptic(12);
+      evaluateOrder();
+    });
+
+    elBtnShare.addEventListener('click', shareResult);
+
+    elBtnNext.addEventListener('click', () => {
+      SFX.click();
+      haptic(12);
+      elModalResult.classList.remove('open');
+      startEndless(store.selectedCategory);
+    });
+
+    elModalResult.addEventListener('click', (e) => {
+      if (e.target === elModalResult) {
+        elModalResult.classList.remove('open');
+        showScreen('home');
+      }
+    });
+
+    document.getElementById('btn-open-settings').addEventListener('click', () => {
+      SFX.click();
+      haptic(10);
+      elModalSettings.classList.add('open');
+    });
+
+    document.getElementById('btn-close-settings').addEventListener('click', () => {
+      SFX.click();
+      elModalSettings.classList.remove('open');
+    });
+
+    elModalSettings.addEventListener('click', (e) => {
+      if (e.target === elModalSettings) elModalSettings.classList.remove('open');
+    });
+
+    elToggleDark.addEventListener('click', () => {
+      store.settings.dark = !store.settings.dark;
+      saveStore();
+      applyTheme();
+      SFX.click();
+      haptic(10);
+    });
+
+    elToggleSound.addEventListener('click', () => {
+      store.settings.sound = !store.settings.sound;
+      saveStore();
+      applyTheme();
+      if (store.settings.sound) SFX.click();
+      haptic(10);
+    });
+
+    elToggleHaptics.addEventListener('click', () => {
+      store.settings.haptics = !store.settings.haptics;
+      saveStore();
+      applyTheme();
+      SFX.click();
+      if (store.settings.haptics) haptic(14);
+    });
+
+    /* =========================================================================
+       INIT
+       ========================================================================= */
+    applyTheme();
+    renderHome();
+  </script>
+</body>
+</html>
